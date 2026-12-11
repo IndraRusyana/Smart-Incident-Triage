@@ -189,14 +189,16 @@ export async function analyzeMessage(messageText: string): Promise<AiTriageResul
   const shouldUseMock = env.USE_MOCK_AI || !env.GEMINI_API_KEY.trim();
 
   if (shouldUseMock) {
+    console.log('[AI] Analyzing message with rule-based mock analyzer');
     return analyzeWithMock(messageText);
   }
 
   try {
+    console.log(`[AI] Analyzing message with Gemini (${env.GEMINI_MODEL})`);
     return await analyzeWithGemini(messageText);
   } catch (error) {
     console.error(
-      'AI triage failed, falling back to safe default:',
+      '[AI] Gemini triage failed, falling back to safe default:',
       error instanceof Error ? error.message : error
     );
     return { ...AI_FALLBACK_RESULT };

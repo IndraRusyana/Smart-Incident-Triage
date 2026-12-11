@@ -9,7 +9,7 @@ Sistem otomatis untuk menerima pesan keluhan/masukan pelanggan melalui webhook, 
 - **Backend:** Node.js, Express, TypeScript, Zod, Prisma ORM
 - **Database:** PostgreSQL 16 (tabel `incidents` dengan *idempotency* pada `message_id`)
 - **Frontend:** React, Vite, TypeScript, Tailwind CSS
-- **AI / LLM:** Google Gemini API (`@google/genai`, model `gemini-2.5-flash`) + mode fallback Mock AI (`USE_MOCK_AI=true`)
+- **AI / LLM:** Google Gemini API (`@google/genai`, model `gemini-3.5-flash-lite`) + mode fallback Mock AI (`USE_MOCK_AI=true`)
 - **Testing:** Vitest + Supertest (`/tests`)
 - **DevOps:** Docker & Docker Compose (dengan PostgreSQL `pg_isready` healthcheck)
 
